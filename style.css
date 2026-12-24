@@ -10,7 +10,7 @@
   --gold: #ffe600;
   --red: #ff3860;
   --text: #e2e8f8;
-  --text-dim: #7f92bf;
+  --text-dim: #8b9ec9;
   --pixel: 'Press Start 2P', monospace;
   --ui: 'Orbitron', sans-serif;
   --body: 'Rajdhani', sans-serif;
@@ -104,7 +104,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 12px 24px;
-  background: rgba(7, 7, 20, 0.9);
+  background: rgba(7, 7, 20, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--cyan);
   box-shadow: 0 0 20px rgba(0, 245, 255, 0.12);
@@ -137,10 +137,10 @@ body {
   z-index: 10;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 28px 18px 60px;
+  padding: 28px 18px 48px;
 }
 
-/* Panel Base (ala Gambar 1) */
+/* Panel Base */
 .panel {
   background: rgba(13, 18, 38, 0.92);
   border: 2px solid var(--cyan);
@@ -154,11 +154,12 @@ body {
   border-bottom: 1px solid var(--cyan);
   padding: 8px 16px;
   font-family: var(--pixel);
-  font-size: 9px;
+  font-size: 8px;
   color: var(--cyan);
   letter-spacing: 1px;
 }
 .panel-body { padding: 20px; }
+.win-dot { color: var(--green); }
 
 /* ================= HOME DASHBOARD ================= */
 .dashboard-grid {
@@ -264,29 +265,28 @@ body {
   color: var(--cyan);
 }
 
-/* Social Buttons */
+/* Social SVG Buttons */
 .social-links {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 10px;
 }
 .soc-btn {
-  text-align: center;
-  font-family: var(--ui);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 8px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
   text-decoration: none;
   border: 1px solid var(--border);
   background: var(--panel-alt);
-  color: #fff;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  color: var(--text);
+  transition: transform 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
-.soc-btn:hover { transform: translateY(-2px); }
-.soc-btn.ig:hover { border-color: #e1306c; color: #e1306c; box-shadow: 0 0 10px rgba(225,48,108,0.4); }
-.soc-btn.tt:hover { border-color: #00f5ff; color: #00f5ff; box-shadow: 0 0 10px rgba(0,245,255,0.4); }
-.soc-btn.yt:hover { border-color: #ff2244; color: #ff2244; box-shadow: 0 0 10px rgba(255,34,68,0.4); }
-.soc-btn.fb:hover { border-color: #1877f2; color: #1877f2; box-shadow: 0 0 10px rgba(24,119,242,0.4); }
+.soc-btn:hover { transform: translateY(-3px); }
+.soc-btn.ig:hover { border-color: #e1306c; color: #e1306c; box-shadow: 0 0 14px rgba(225,48,108,0.4); }
+.soc-btn.tt:hover { border-color: #00f5ff; color: #00f5ff; box-shadow: 0 0 14px rgba(0,245,255,0.4); }
+.soc-btn.yt:hover { border-color: #ff2244; color: #ff2244; box-shadow: 0 0 14px rgba(255,34,68,0.4); }
+.soc-btn.fb:hover { border-color: #1877f2; color: #1877f2; box-shadow: 0 0 14px rgba(24,119,242,0.4); }
 
 /* Mission Brief (Kanan) */
 .brief-body {
@@ -366,7 +366,7 @@ body {
   color: var(--text-dim);
 }
 
-/* ================= MISI SUKSES (Master-Detail ala Gambar 2) ================= */
+/* ================= MISI SUKSES ================= */
 .section-block { margin-bottom: 48px; }
 
 .misi-topbar {
@@ -392,12 +392,12 @@ body {
 }
 .misi-meta.gold { color: var(--gold); }
 
+/* Desktop Master-Detail */
 .misi-layout {
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: 18px;
 }
-
 .misi-list-panel {
   border: 2px solid var(--orange);
   background: rgba(13, 18, 38, 0.92);
@@ -415,22 +415,31 @@ body {
   display: flex;
   flex-direction: column;
 }
+.misi-card-wrap {
+  border-bottom: 1px solid rgba(255, 140, 66, 0.25);
+}
+.misi-card-wrap:last-child { border-bottom: none; }
+
 .misi-item {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   width: 100%;
   text-align: left;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(255, 140, 66, 0.25);
   color: var(--orange);
-  padding: 12px 14px;
+  padding: 14px;
   cursor: pointer;
   font-family: var(--ui);
   transition: background 0.2s;
 }
-.misi-item:last-child { border-bottom: none; }
+.misi-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .misi-item:hover { background: rgba(255, 140, 66, 0.12); }
 .misi-item.active {
   background: var(--orange);
@@ -438,7 +447,18 @@ body {
 }
 .misi-item-icon {
   font-size: 22px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+}
+.misi-item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
 }
 .misi-item-info strong {
   display: block;
@@ -450,6 +470,19 @@ body {
   font-size: 12px;
   opacity: 0.85;
 }
+.misi-chevron {
+  display: none;
+  font-size: 12px;
+  transition: transform 0.2s;
+}
+
+/* Accordion Body (tersembunyi di desktop, tampil di HP) */
+.misi-mobile-body {
+  display: none;
+  background: rgba(10, 14, 31, 0.96);
+  border-top: 1px solid var(--cyan);
+  padding: 16px;
+}
 
 .misi-detail-panel {
   border: 2px solid var(--cyan);
@@ -459,6 +492,19 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
+}
+.detail-thumb-wrap {
+  width: 100%;
+  max-height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.detail-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .detail-head {
   display: flex;
@@ -483,10 +529,14 @@ body {
   color: #070714;
   padding: 5px 10px;
 }
+.detail-badge.coming {
+  background: var(--gold);
+}
 .detail-desc {
   font-size: 16px;
   color: var(--text);
   line-height: 1.7;
+  margin-top: 12px;
 }
 .detail-sub-grid {
   display: grid;
@@ -494,6 +544,7 @@ body {
   gap: 16px;
   border-top: 1px solid var(--border);
   padding-top: 14px;
+  margin-top: 14px;
 }
 .detail-box-title {
   font-family: var(--ui);
@@ -520,32 +571,6 @@ body {
   color: var(--green);
   font-size: 10px;
   top: 3px;
-}
-.detail-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.action-btn {
-  flex: 1;
-  min-width: 130px;
-  text-align: center;
-  font-family: var(--ui);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  padding: 12px 16px;
-  text-decoration: none;
-  transition: transform 0.2s, opacity 0.2s;
-}
-.action-btn:hover { transform: translateY(-2px); opacity: 0.9; }
-.action-btn.primary {
-  background: var(--orange);
-  color: #070714;
-}
-.action-btn.secondary {
-  border: 1px solid var(--cyan);
-  color: var(--cyan);
 }
 
 /* ================= MINI GAME ================= */
@@ -677,27 +702,90 @@ body {
 }
 .rps-btn:active { transform: scale(0.95); }
 
-/* Footer */
+/* ================= FOOTER & CTA KONTAK IG ================= */
 .footer {
+  position: relative;
+  z-index: 10;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 18px 40px;
+}
+.cta-box {
+  background: rgba(13, 18, 38, 0.94);
+  border: 2px solid var(--magenta);
+  box-shadow: 0 0 28px rgba(255, 46, 151, 0.18);
+  padding: 32px 20px;
+  text-align: center;
+  margin-bottom: 28px;
+}
+.cta-tag {
+  display: inline-block;
+  font-family: var(--pixel);
+  font-size: 7px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.cta-title {
+  font-family: var(--ui);
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.cta-desc {
+  font-size: 16px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--pixel);
+  font-size: 9px;
+  color: #fff;
+  background: linear-gradient(135deg, #e1306c, #ff8c42);
+  padding: 14px 26px;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(225, 48, 108, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(225, 48, 108, 0.65);
+}
+
+.footer-copy {
   text-align: center;
   border-top: 1px solid var(--border);
-  padding: 24px 16px 36px;
+  padding-top: 20px;
   font-family: var(--pixel);
   font-size: 7px;
   color: var(--text-dim);
   line-height: 2.2;
 }
-.footer span { color: var(--cyan); }
+.footer-copy span { color: var(--cyan); }
 
-/* Responsive (HP / Link Bio Instagram) */
+/* ================= RESPONSIVE HP (ACCORDION CARD) ================= */
 @media (max-width: 860px) {
-  .dashboard-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
   .misi-layout {
     grid-template-columns: 1fr;
   }
-  .misi-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+  /* Sembunyikan panel detail samping di HP, ganti jadi Accordion di tiap kartu */
+  .misi-detail-panel {
+    display: none;
+  }
+  .misi-chevron {
+    display: inline-block;
+  }
+  .misi-card-wrap.open .misi-chevron {
+    transform: rotate(180deg);
+  }
+  .misi-card-wrap.open .misi-mobile-body {
+    display: block;
   }
   .detail-sub-grid {
     grid-template-columns: 1fr;
@@ -706,10 +794,9 @@ body {
 
 @media (max-width: 520px) {
   .navbar { padding: 10px 14px; }
-  .nav-links { gap: 12px; }
+  .nav-links { gap: 14px; }
   .nav-links a { font-size: 9px; letter-spacing: 1px; }
-  .skill-grid,
-  .misi-list {
+  .skill-grid {
     grid-template-columns: 1fr;
   }
   .misi-topbar {
