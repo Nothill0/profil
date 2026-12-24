@@ -21,167 +21,151 @@ window.addEventListener('scroll', () => {
   xpBar.style.width = pct + '%';
 });
 
-// ================= DATA MISI SUKSES (Edit di sini) =================
+// ================= DATA MISI SUKSES =================
+// CARA GANTI GAMBAR MISI:
+// Isi properti `image` dengan path file di folder assets/, contoh: image: 'assets/mydoit.png'
+// Kalau dikosongkan (''), otomatis pakai emoji `icon`.
 const missions = [
   {
     id: 1,
-    icon: '🛒',
-    title: 'E-COMMERCE NEXUS',
-    tag: 'WEB APP · HOT',
+    icon: '💰',
+    image: '',
+    title: 'MYDOIT',
+    tag: 'FINANCE APP',
     status: 'COMPLETED',
-    desc: 'Platform belanja online lengkap dengan integrasi payment gateway, manajemen stok real-time, dan dashboard admin.',
+    desc: 'Aplikasi buat ngatur keuangan masuk & keluar biar nggak bingung akhir bulan duitnya lari ke mana.',
     objectives: [
-      'Sistem keranjang & checkout otomatis',
-      'Integrasi payment gateway',
-      'Dashboard admin & laporan penjualan'
+      'Catat pemasukan & pengeluaran harian',
+      'Rekap saldo otomatis biar makin rapi',
+      'Laporan ringkas arus kas'
     ],
-    tech: ['React', 'Node.js', 'MongoDB'],
-    demoUrl: '#',
-    codeUrl: '#'
+    tech: ['Web / Mobile App', 'Database', 'UI/UX']
   },
   {
     id: 2,
-    icon: '🎮',
-    title: 'PIXEL QUEST RPG',
-    tag: 'GAME · NEW',
+    icon: '🛒',
+    image: '',
+    title: 'HIPOS',
+    tag: 'ANDROID POS',
     status: 'COMPLETED',
-    desc: 'Game RPG berbasis browser dengan sistem leveling, inventory, dan pertarungan turn-based multiplayer.',
+    desc: 'Aplikasi kasir (Point of Sale) berbasis Android yang sudah dilengkapi fitur scan barcode buat mempercepat transaksi.',
     objectives: [
-      'Sistem XP & kenaikan level karakter',
-      'Inventory item & equipment',
-      'Pertarungan turn-based real-time'
+      'Scan barcode barang langsung dari kamera HP',
+      'Perhitungan total & kembalian otomatis',
+      'Kelola data barang & riwayat transaksi'
     ],
-    tech: ['Unity', 'WebGL', 'Socket.io'],
-    demoUrl: '#',
-    codeUrl: '#'
+    tech: ['Android / Flutter', 'Barcode Scanner', 'Database']
   },
   {
     id: 3,
-    icon: '💬',
-    title: 'CHAT ARENA',
-    tag: 'REAL-TIME · TOP',
+    icon: '📖',
+    image: '',
+    title: 'BUKU TAMU',
+    tag: 'DATA SYSTEM',
     status: 'COMPLETED',
-    desc: 'Aplikasi chat real-time dengan fitur room, pesan pribadi (DM), kirim file, dan notifikasi push.',
+    desc: 'Sistem pencatatan data tamu masuk yang praktis dan terstruktur, tanpa perlu repot pakai buku fisik lagi.',
     objectives: [
-      'Pesan instan & status online',
-      'Room publik & Direct Message',
-      'Dukungan PWA di perangkat mobile'
+      'Input data tamu masuk dengan cepat',
+      'Pencarian & riwayat kunjungan tersimpan rapi',
+      'Tampilan simpel & gampang dipakai'
     ],
-    tech: ['React', 'Firebase', 'PWA'],
-    demoUrl: '#',
-    codeUrl: '#'
+    tech: ['Web App', 'MySQL / DB', 'Responsive UI']
   },
   {
     id: 4,
-    icon: '📊',
-    title: 'DASHBOARD NEXUS',
-    tag: 'ANALYTICS',
-    status: 'COMPLETED',
-    desc: 'Admin dashboard analytics dengan visualisasi data interaktif, ekspor laporan otomatis, dan dukungan multi-tenant.',
+    icon: '🛠️',
+    image: '',
+    title: 'DAN LAIN-LAIN',
+    tag: 'COMING SOON',
+    status: 'IN PROGRESS',
+    desc: 'Masih ada beberapa quest rahasia & eksperimen lain yang lagi diracik. Tunggu update selanjutnya di IG ya!',
     objectives: [
-      'Grafik statistik interaktif',
-      'Export laporan PDF/Excel',
-      'Manajemen hak akses user'
+      'Eksperimen ide web & aplikasi baru',
+      'Upgrade skill coding & bikin konten',
+      'Buka slot kolaborasi project bareng'
     ],
-    tech: ['Vue.js', 'Laravel', 'Chart.js'],
-    demoUrl: '#',
-    codeUrl: '#'
-  },
-  {
-    id: 5,
-    icon: '📱',
-    title: 'MOBILE QUEST',
-    tag: 'MOBILE · NEW',
-    status: 'COMPLETED',
-    desc: 'Aplikasi mobile cross-platform untuk manajemen tugas harian dengan konsep gamifikasi.',
-    objectives: [
-      'Daftar tugas harian bergaya quest',
-      'Sistem poin & streak produktivitas',
-      'Penyimpanan lokal offline-first'
-    ],
-    tech: ['Flutter', 'Dart', 'SQLite'],
-    demoUrl: '#',
-    codeUrl: '#'
-  },
-  {
-    id: 6,
-    icon: '🤖',
-    title: 'AI COMPANION',
-    tag: 'AI · HOT',
-    status: 'COMPLETED',
-    desc: 'Chatbot AI berbasis LLM untuk layanan pelanggan dengan integrasi ke WhatsApp dan Telegram.',
-    objectives: [
-      'Balasan otomatis cerdas berbasis konteks',
-      'Integrasi API WhatsApp & Telegram',
-      'Panel riwayat percakapan'
-    ],
-    tech: ['Python', 'OpenAI', 'FastAPI'],
-    demoUrl: '#',
-    codeUrl: '#'
+    tech: ['Secret Stack', 'Kopi Hitam', 'Niatan']
   }
 ];
 
 const listContainer = document.getElementById('missionList');
 const detailContainer = document.getElementById('missionDetail');
+const countLabel = document.getElementById('misiCount');
 
-function renderMissionDetail(mission) {
-  detailContainer.innerHTML = `
+countLabel.textContent = `◆ ${missions.length} QUEST`;
+
+function buildDetailHTML(mission) {
+  const thumbHTML = mission.image
+    ? `<div class="detail-thumb-wrap"><img src="${mission.image}" alt="${mission.title}" class="detail-thumb-img"></div>`
+    : '';
+  const badgeClass = mission.status === 'COMPLETED' ? '' : 'coming';
+
+  return `
     <div>
+      ${thumbHTML}
       <div class="detail-head">
-        <h3 class="detail-title">${mission.icon} ${mission.title}</h3>
-        <span class="detail-badge">✓ ${mission.status}</span>
+        <h3 class="detail-title">${mission.image ? '' : mission.icon + ' '}${mission.title}</h3>
+        <span class="detail-badge ${badgeClass}">${mission.status === 'COMPLETED' ? '✓ ' : '⏳ '}${mission.status}</span>
       </div>
-      <p class="detail-desc" style="margin-top:14px">${mission.desc}</p>
-    </div>
-
-    <div class="detail-sub-grid">
-      <div>
-        <div class="detail-box-title">OBJECTIVES</div>
-        <ul class="detail-list">
-          ${mission.objectives.map(obj => `<li>${obj}</li>`).join('')}
-        </ul>
+      <p class="detail-desc">${mission.desc}</p>
+      <div class="detail-sub-grid">
+        <div>
+          <div class="detail-box-title">FITUR UTAMA</div>
+          <ul class="detail-list">
+            ${mission.objectives.map(obj => `<li>${obj}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <div class="detail-box-title">TOOLS / STACK</div>
+          <ul class="detail-list">
+            ${mission.tech.map(t => `<li>${t}</li>`).join('')}
+          </ul>
+        </div>
       </div>
-      <div>
-        <div class="detail-box-title">TECH STACK</div>
-        <ul class="detail-list">
-          ${mission.tech.map(t => `<li>${t}</li>`).join('')}
-        </ul>
-      </div>
-    </div>
-
-    <div class="detail-actions">
-      <a href="${mission.demoUrl}" target="_blank" rel="noopener" class="action-btn primary">▶ LIVE DEMO</a>
-      <a href="${mission.codeUrl}" target="_blank" rel="noopener" class="action-btn secondary">⌥ SOURCE CODE</a>
     </div>
   `;
 }
 
-function renderMissionList(activeId = 1) {
-  listContainer.innerHTML = missions.map(m => `
-    <button class="misi-item ${m.id === activeId ? 'active' : ''}" data-id="${m.id}">
-      <span class="misi-item-icon">${m.icon}</span>
-      <span class="misi-item-info">
-        <strong>${m.title}</strong>
-        <small>${m.tag}</small>
-      </span>
-    </button>
-  `).join('');
+function renderMissions(activeId = 1) {
+  listContainer.innerHTML = missions.map(m => {
+    const isActive = m.id === activeId;
+    const iconContent = m.image
+      ? `<img src="${m.image}" alt="${m.title}" class="misi-item-img">`
+      : m.icon;
 
+    return `
+      <div class="misi-card-wrap ${isActive ? 'open' : ''}">
+        <button class="misi-item ${isActive ? 'active' : ''}" data-id="${m.id}">
+          <span class="misi-item-left">
+            <span class="misi-item-icon">${iconContent}</span>
+            <span class="misi-item-info">
+              <strong>${m.title}</strong>
+              <small>${m.tag}</small>
+            </span>
+          </span>
+          <span class="misi-chevron">▼</span>
+        </button>
+        <div class="misi-mobile-body">
+          ${buildDetailHTML(m)}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Render panel kanan untuk tampilan desktop
+  const current = missions.find(m => m.id === activeId) || missions[0];
+  detailContainer.innerHTML = buildDetailHTML(current);
+
+  // Event klik untuk pindah misi (Desktop) & buka/tutup kartu (HP)
   listContainer.querySelectorAll('.misi-item').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = Number(btn.dataset.id);
-      const selected = missions.find(m => m.id === id);
-      if (selected) {
-        renderMissionList(id);
-        renderMissionDetail(selected);
-      }
+      renderMissions(id);
     });
   });
 }
 
-// Inisialisasi misi pertama saat halaman dibuka
-renderMissionList(missions[0].id);
-renderMissionDetail(missions[0]);
+renderMissions(missions[0].id);
 
 // ================= MINI GAME: BATU GUNTING KERTAS (HILAL SELALU MENANG) =================
 let hilalScore = 0;
@@ -192,7 +176,6 @@ const iconMap = {
   kertas: '✋'
 };
 
-// Pilihan counter yang selalu mengalahkan pemain
 const counterMove = {
   batu: 'kertas',
   gunting: 'batu',
@@ -200,10 +183,11 @@ const counterMove = {
 };
 
 const taunts = [
-  'Terlalu mudah! Hilal menang lagi.',
-  'Sudah kubilang, aku tidak pernah kalah.',
-  'Nice try! Mau coba lagi?',
-  'Baca gerakanmu seperti baca kode HTML.'
+  'Terlalu ez, Hilal menang lagi.',
+  'Sudah dibilang, aku nggak pernah kalah.',
+  'Nice try! Mau coba lagi atau nyerah nih?',
+  'Gerakanmu sudah kebaca dari jauh.',
+  'Plot armor aktif, coba lagi deh!'
 ];
 
 function playRPS(userChoice) {
@@ -216,5 +200,5 @@ function playRPS(userChoice) {
 
   const randomTaunt = taunts[Math.floor(Math.random() * taunts.length)];
   document.getElementById('gameStatus').textContent =
-    `Kamu pilih ${userChoice.toUpperCase()}, Hilal pilih ${hilalChoice.toUpperCase()} — ${randomTaunt}`;
+    `Kamu: ${userChoice.toUpperCase()} vs Hilal: ${hilalChoice.toUpperCase()} — ${randomTaunt}`;
 }
